@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Giáng sinh 2026</title>
-<meta name="description" content="Điền vài chữ, nhận một lá thư chúc Giáng sinh viết riêng cho bạn.">
+<meta name="description" content="Bảo hỏi 4 câu, xong là có thư Giáng sinh viết riêng cho bạn.">
 <meta name="theme-color" content="#0b3f94">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://baophan737-arch.github.io/">
 <meta property="og:title" content="Bạn có thư Giáng sinh 2026">
-<meta property="og:description" content="Điền vài chữ, nhận một lá thư chúc Giáng sinh viết riêng cho bạn.">
+<meta property="og:description" content="Bảo hỏi 4 câu, xong là có thư Giáng sinh viết riêng cho bạn.">
 <meta property="og:image" content="https://baophan737-arch.github.io/preview-xanh.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3L25 16H21L28 27H4L11 16H7Z' fill='%231f6fd6'/%3E%3Ccircle cx='16' cy='4' r='3.500' fill='%23ffd778'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&family=Mali:wght@500&family=Mynerve&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&family=Mali:wght@500&family=Patrick+Hand&display=swap">
 <style>
 :root{color-scheme:light;--deep:#0b3f94;--blue:#1766d6;--ice:#e8f3ff;--line:#b9d6f5;--ink:#0d2f63;--soft:#41618f;--gold:#ffd778}
 *{box-sizing:border-box;min-width:0}
@@ -24,7 +24,7 @@ body{margin:0;background:#d9eafc;color:var(--ink);font:16px/1.55 "Be Vietnam Pro
 h1,h2{font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
 p{margin:0}
 button{font:600 16px/1.2 "Be Vietnam Pro",system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:24px;border:1.5px solid var(--line);background:#fff;color:var(--blue);cursor:pointer;transition:background .2s,border-color .2s}
-button:hover{background:var(--ice);border-color:var(--blue)}
+@media(hover:hover){button:hover{background:var(--ice);border-color:var(--blue)}}
 button.main{background:var(--blue);border-color:var(--blue);color:#fff}
 button.main:hover{background:#0f54b8}
 button.quiet{border-color:transparent;background:none;font-size:15px;min-height:44px;padding:8px 12px}
@@ -43,7 +43,7 @@ button:active{transform:translateY(1px)}
 .top h1,.top p{text-shadow:0 0 12px #0b3f94,0 1px 3px #0b3f9499}
 .top h1{font-size:clamp(32px,10.5vw,64px)}
 .top p{margin-top:4px;font-weight:600;font-variant-numeric:tabular-nums}
-#scene{flex:1 1 320px;min-height:262px;width:100%;overflow:visible;display:block}
+#scene{flex:1 1 320px;min-height:290px;width:100%;overflow:visible;display:block}
 #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .orn{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .orn .glow{opacity:0;transition:opacity .5s}
@@ -58,35 +58,39 @@ button:active{transform:translateY(1px)}
 #rays,#halo{opacity:0;transition:opacity .9s}
 #rays,#halo,.tw1,.tw2,.glow{pointer-events:none}
 .full #rays{opacity:1}
-.panel{--h:44px;--pen:#1d3f94;--rule:#c3d8f0;--paper:#fdfdf9;position:relative;z-index:2;width:calc(100% - 30px);max-width:470px;margin:10px auto 22px;color:var(--pen);font:21px/1.4 Mynerve,"Segoe Print","Bradley Hand",cursive;padding:14px 16px 10px 48px;transform:rotate(-.9deg);
- background:linear-gradient(90deg,transparent 35px,#f0b3bd 35px 36.500px,transparent 36.500px),repeating-linear-gradient(transparent 0 calc(var(--h) - 1.500px),var(--rule) calc(var(--h) - 1.500px) var(--h)) 0 10px,var(--paper);
- box-shadow:0 1px 2px #16315c33,3px 9px 20px #16315c2e}
-.panel::before{content:"";position:absolute;z-index:1;top:-13px;left:50%;width:92px;height:27px;margin-left:-46px;background:#bfdcf7b8;transform:rotate(2.5deg);box-shadow:0 1px 2px #16315c1f}
-.ln{display:flex;align-items:baseline;gap:7px;min-height:var(--h);line-height:var(--h)}
-.ln>span{flex:none}
-.panel input,.panel select{font:inherit;height:40px;padding:0 4px;border:0;border-bottom:2px dotted var(--pen);border-radius:0;background:none;color:#0f62d0;line-height:36px;outline-offset:0}
-.panel input{flex:1;width:60px}
-.panel select{appearance:none;-webkit-appearance:none;max-width:100%;padding-right:22px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M1.500 2.500Q4.500 5 6.800 8.200Q9 4.800 12.600 1.800' fill='none' stroke='%231d3f94' stroke-width='1.800' stroke-linecap='round'/%3E%3C/svg%3E") right 4px center/13px no-repeat}
-.panel select option{font-family:system-ui,sans-serif;color:#1a2b4d;background:#fff}
-.panel select.blank,.panel ::placeholder{color:#5f7dba;opacity:1}
-.panel input:focus-visible,.panel select:focus-visible{outline:none;border-bottom:2.500px solid #0f62d0;background-color:#0f62d012}
-.send{display:flex;align-items:center;gap:12px;min-height:calc(var(--h)*1.4);padding-top:8px}
-#miss{font-size:18px;color:#c0392b;line-height:1.2}
-#got{min-height:calc(var(--h)*5 + 8px)}
-#ready{font:400 26px/1.2 Mynerve,"Segoe Print",cursive;line-height:var(--h)}
-#wish{line-height:var(--h);min-height:calc(var(--h)*2)}
-.panel .row{gap:10px;justify-content:flex-start}
-.foot{display:flex;gap:6px;margin-left:-8px}
-.panel button{font:inherit;color:inherit;min-height:46px;padding:4px 20px 6px;border:2px solid var(--pen);border-radius:12px 7px 14px 6px/8px 13px 7px 12px;background:none}
-.panel button.main{background:var(--pen);color:#fff}.panel button.main:hover{background:#16327a}
-.panel button.txtb{border:0;min-height:44px;padding:4px 8px;font-size:18px;text-decoration:underline wavy 1px;text-underline-offset:6px;background:none}
+.panel{position:relative;z-index:2;background:#fff;border-radius:28px;box-shadow:0 18px 50px #0b3f9433;margin:0 auto 18px;width:calc(100% - 28px);max-width:560px;padding:20px 16px 10px;text-align:center}
+#bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:180px;margin:0 auto 6px}
+#bar i{height:6px;border-radius:3px;background:#d7e7f9;transition:background .4s}#bar i.on{background:var(--blue)}
+#ask{min-height:222px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center}
+#ask h2{font-size:26px;outline:none}
+#ask form{display:flex;gap:10px;width:100%;max-width:420px}
+#nm{flex:1;font:400 17px/1.4 "Be Vietnam Pro",system-ui,sans-serif;min-height:52px;padding:10px 20px;border:1.5px solid var(--line);border-radius:26px;background:#f5faff;color:var(--ink)}
+#nm:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px #1766d626}
+#nm::placeholder{color:#5b7aa6}
+#ask form button{min-height:52px;border-radius:26px;padding-inline:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips button{padding:8px 17px;min-height:44px;font-weight:500;background:var(--ice);border-color:transparent;color:#124b9c}
+@media(hover:hover){.chips button:hover{border-color:var(--blue)}}
+.chips button[aria-pressed=true]{background:var(--blue);color:#fff}
+#wish{font:500 18px/1.5 Mali,"Be Vietnam Pro",cursive;text-wrap:balance;min-height:54px;display:grid;place-items:center}
+.small{font-size:14px;color:var(--soft)}
 .row{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;align-items:center}
-.panel .row{gap:10px;justify-content:flex-start}
+.panel,.panel h2,.panel button,#nm{font-family:"Patrick Hand","Segoe Print","Comic Sans MS",cursive;font-weight:400}
+.panel button{font-size:20px}
+#ask h2{font-size:30px;line-height:1.2}
+#nm{font-size:21px}
+.chips{gap:9px}
+.chips button{font-size:21px;line-height:1.15;padding:7px 16px 8px;border-radius:14px}
+.chips button.own{background:none;border:1.5px dashed #8db8ea}
+.panel button.quiet{font-size:18px}
+#wish{font-family:inherit;font-size:21px;line-height:1.35}
+.panel .small{font-size:18px;line-height:1.35}
 @media(min-width:860px){
 .hero{display:grid;grid-template:1fr auto auto 1.2fr/6vw minmax(0,min(43vw,560px)) 1fr;min-height:max(100svh,600px)}
 .top{grid-area:2/2;text-align:left;padding:0 0 26px 6px}.top h1{font-size:clamp(44px,5vw,76px)}.top p{font-size:18px;margin-top:8px}
-.panel{grid-area:3/2;margin:0;width:100%;max-width:500px;font-size:24px;padding-right:22px}
-#scene{position:absolute;right:1.5vw;bottom:0;width:52vw;height:95%;min-height:0}}
+.panel{grid-area:3/2;margin:0;width:100%;max-width:none;padding:28px 28px 14px}
+#scene{position:absolute;right:1.5vw;bottom:0;width:52vw;height:95%;min-height:0}
+#ask{min-height:216px}#ask h2{font-size:35px}.chips button{font-size:22px}}
 </style>
 <main class="hero" id="hero">
   <div class="top">
@@ -122,21 +126,16 @@ button:active{transform:translateY(1px)}
 </svg>
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="panel">
-    <form id="note" novalidate autocomplete="off">
-      <div class="ln"><span>Chào <span data-me>Bảo</span>, mình là</span><input id="nm" type="text" maxlength="24" placeholder="tên bạn" aria-label="Tên của bạn" autocomplete="given-name"></div>
-      <div class="ln"><span>Cứ gọi mình là</span><select id="call" aria-label="Cách xưng hô"></select></div>
-      <div class="ln"><span>Năm nay mình</span><select id="year" aria-label="Năm nay của bạn"></select></div>
-      <div class="ln" id="yearL" hidden><input id="yearT" type="text" maxlength="40" placeholder="ghi gì cũng được" aria-label="Tự ghi về năm nay"></div>
-      <div class="ln"><span>Sang năm mong</span><select id="want" aria-label="Điều mong cho năm sau"></select></div>
-      <div class="ln" id="wantL" hidden><input id="wantT" type="text" maxlength="40" placeholder="ghi gì cũng được" aria-label="Tự ghi điều mong"></div>
-      <div class="send"><button class="main">Gửi cho <span data-me>Bảo</span></button><span id="miss" role="status"></span></div>
-    </form>
-    <div id="got" hidden>
-      <h2 id="ready"></h2>
-      <p id="wish" aria-live="polite"></p>
-      <div class="row"><button id="read" class="main">Mở thư</button><button id="more">Viết tờ khác</button></div>
+    <div id="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div id="ask">
+      <h2>Bạn tên gì nè?</h2>
     </div>
-    <div class="foot"><button id="music" class="txtb" aria-pressed="false">bật nhạc</button><button id="next" class="txtb" hidden>đổi bài</button></div>
+    <div class="row">
+      <button id="back" class="quiet" hidden>Quay lại</button>
+      <span id="count" class="small">Có 4 câu thôi</span>
+      <button id="music" class="quiet" aria-pressed="false">Bật nhạc</button>
+      <button id="next" class="quiet" hidden>Đổi bài</button>
+    </div>
   </div>
 </main>
 
@@ -199,31 +198,26 @@ button:active{transform:translateY(1px)}
 
 <script>
 {
-/* Tên người gửi: đổi ở đây */
+/* Tên ký cuối thư: đổi ở đây */
 const SENDER='Gia Bảo', ME='Bảo';
 
 const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* n: chữ trong ô chọn, g: gọi, x: xưng, k: người lớn, thầy cô */
-const calls=[{n:'bạn',g:'bạn',x:'mình'},{n:'anh',g:'anh',x:'em'},{n:'chị',g:'chị',x:'em'},{n:'em',g:'em',x:'mình'},{n:'thầy',g:'thầy',x:'em',k:1},{n:'cô giáo',g:'cô',x:'em',k:1},{n:'cô',g:'cô',x:'cháu',k:1},{n:'chú',g:'chú',x:'cháu',k:1},{n:'bác',g:'bác',x:'cháu',k:1}];
-
-/* Chữ trong ô chọn trên tờ giấy */
-const years=['vui lắm', 'hơi mệt', 'bận tối mặt', 'thay đổi nhiều thứ', 'bình thường thôi', '…để tự ghi'].map(n=>({n}));
-const wants=['khoẻ là được', 'học đỡ khổ', 'công việc ổn', 'có người yêu', 'có thêm tiền', 'cả nhà bình an', '…để tự ghi'].map(n=>({n}));
-
-/* Trong thư: {g} gọi, {x} xưng, {t} chữ người nhận tự ghi, {G} {X} viết hoa */
+/* n: nhãn nút, g: gọi, x: xưng, k: thư trang trọng */
+const calls=[{n:'Bạn',g:'bạn',x:'mình'},{n:'Anh',g:'anh',x:'em'},{n:'Chị',g:'chị',x:'em'},{n:'Em',g:'em',x:'mình'},{n:'Thầy giáo',g:'thầy',x:'em',k:1},{n:'Cô giáo',g:'cô',x:'em',k:1},{n:'Cô',g:'cô',x:'cháu',k:1},{n:'Chú',g:'chú',x:'cháu',k:1},{n:'Bác',g:'bác',x:'cháu',k:1}];
+/* Trong thư: {g} gọi, {x} xưng, {G} {X} viết hoa */
 const opens=[
  'Giáng sinh lại về rồi. Giữa lúc phố xá lên đèn, {x} viết lá thư này để gửi tới {g} một lời chúc thật ấm áp.',
  'Những ngày này ngoài phố chắc đông vui lắm. {X} gửi {g} lá thư nhỏ, mong khi đọc tới đây {g} đang mỉm cười.',
  'Một mùa Noel nữa đã tới. {X} gửi {g} vài dòng, để {g} biết luôn có người mong {g} gặp toàn điều tốt lành.'];
-const yearText={
+const years={
  'Nhiều niềm vui':['Nghe {g} kể năm 2026 có nhiều niềm vui, {x} cũng vui lây. Mong những điều đẹp nhất trong năm sẽ theo {g} sang cả năm mới.','Năm nay của {g} nhiều niềm vui, thật mừng cho {g}. Đêm Noel này {g} cứ ngồi lại, nhớ từng chuyện một rồi cười thêm lần nữa.'],
  'Hơi vất vả':['Năm 2026 hơi vất vả, nhưng {g} đã đi được tới tận đây rồi. Đêm Noel này {g} hãy nghỉ ngơi thật sự, mọi chuyện khác để sáng mai tính.','Năm qua không dễ dàng với {g}. Mong những ngày cuối năm nhẹ nhàng hơn, và mong {g} nhớ rằng {g} đã cố gắng rất nhiều.'],
  'Bận rộn':['Cả năm bận rộn rồi, nên điều đầu tiên {x} chúc {g} là một buổi tối không có việc gì phải làm: ăn ngon, ngủ sớm, điện thoại để im lặng.','Năm 2026 của {g} kín lịch quá. Mong Noel này {g} có thời gian cho người thương, và cho cả bản thân {g} nữa.'],
  'Nhiều thay đổi':['Năm 2026 có nhiều thay đổi với {g}. Chuyện đã qua, mong nó khép lại nhẹ nhàng. Chuyện mới tới, mong nó tử tế với {g}.','Một năm nhiều thay đổi cũng là một năm {g} đã rất can đảm. Mong những điều mới mẻ ấy sớm thành thân quen và mang lại niềm vui cho {g}.'],
  'Bình yên':['Một năm bình yên nghe giản dị mà quý lắm. Mong {g} giữ được sự bình yên ấy, thêm vài bất ngờ dễ thương trong đêm Noel.','Năm 2026 trôi qua êm đềm với {g}, vậy là may mắn rồi. Chúc {g} một đêm Giáng sinh cũng êm như thế, có bánh ngọt và có người ngồi cùng.'],
  tuGhi:['{G} viết về năm 2026 là “{t}”, {x} đọc và nhớ rồi. Mong năm mới sẽ cho {g} thêm thật nhiều chuyện vui để kể.','Một năm gói trong mấy chữ “{t}”, {x} xin giữ lại làm kỷ niệm. Mong đêm Noel này {g} thấy thật ấm áp.']};
-const wantText={
+const wants={
  'Sức khoẻ':['Sang năm 2027, {x} chúc {g} thật nhiều sức khoẻ: ngủ ngon giấc, ăn ngon miệng và đi chơi xa không thấy mỏi.','Điều {g} mong là sức khoẻ, nên {x} chúc {g} cả năm 2027 không phải nhớ tới thuốc men, chỉ nhớ những chuyến đi vui.'],
  'Học hành':['Sang năm 2027, {x} chúc {g} học đâu nhớ đó, thi cử suôn sẻ mà vẫn còn thời gian để đi chơi.','{X} chúc việc học của {g} trong năm 2027 thật thuận lợi: bài khó rồi cũng gỡ được, công sức bỏ ra đều có kết quả xứng đáng.'],
  'Công việc':['Sang năm 2027, {x} chúc công việc của {g} hanh thông, gặp được người làm cùng dễ mến và được ghi nhận đúng với công sức.','{X} chúc {g} một năm 2027 đi làm thấy vui, tan làm đúng giờ và gặp được cơ hội {g} đang chờ.'],
@@ -243,60 +237,69 @@ const keep=()=>{try{localStorage.setItem('noel2026',JSON.stringify(st))}catch{}}
 const up=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const me=()=>calls[st.call]||calls[0];
 const fill=(s,t='')=>{const c=me();return s.replace(/\{(\w)\}/g,(_,k)=>({g:c.g,x:c.x,G:up(c.g),X:up(c.x),e:c.k?'ạ':'nha',t})[k])};
-const own={year:years.length-1,want:wants.length-1};
-const has=k=>st[k]>=0&&(st[k]!==own[k]||!!st[k+'T'].trim());
-const done=()=>[!!st.name.trim(),st.call>=0,has('year'),has('want')];
 
-$('orns').innerHTML=spots.map(([x,y],i)=>{const c=i%4;return `<g class="orn" data-i="${i}" role="button" tabindex="0" aria-label="Trái châu ${i+1}"><circle class="ring" cx="${x}" cy="${y}" r="21" fill="transparent" stroke="transparent" stroke-width="3"/><circle class="glow" cx="${x}" cy="${y}" r="27" fill="url(#warm)"/><g class="body"><path d="M${x-3.5} ${y-16}h7v6h-7z" fill="#ffe9b5"/><circle cx="${x}" cy="${y}" r="11.500" fill="${cols[c]}"/><path d="M${x-11.2} ${y+2.5}Q${x} ${y+9} ${x+11.2} ${y+2.5}" stroke="${c==3?'#fff':'#1766d6'}" stroke-width="2.500" fill="none"/><circle class="off" cx="${x}" cy="${y}" r="11.800" fill="${dim[c]}"/><circle cx="${x+4}" cy="${y-4.5}" r="2.600" fill="#fff" opacity=".85"/></g></g>`}).join('');
+$('orns').innerHTML=spots.map(([x,y],i)=>{const c=i%4;return `<g class="orn" data-i="${i}" role="button" tabindex="0" aria-label="Quả châu ${i+1}"><circle class="ring" cx="${x}" cy="${y}" r="21" fill="transparent" stroke="transparent" stroke-width="3"/><circle class="glow" cx="${x}" cy="${y}" r="27" fill="url(#warm)"/><g class="body"><path d="M${x-3.5} ${y-16}h7v6h-7z" fill="#ffe9b5"/><circle cx="${x}" cy="${y}" r="11.500" fill="${cols[c]}"/><path d="M${x-11.2} ${y+2.5}Q${x} ${y+9} ${x+11.2} ${y+2.5}" stroke="${c==3?'#fff':'#1766d6'}" stroke-width="2.500" fill="none"/><circle class="off" cx="${x}" cy="${y}" r="11.800" fill="${dim[c]}"/><circle cx="${x+4}" cy="${y-4.5}" r="2.600" fill="#fff" opacity=".85"/></g></g>`}).join('');
 
 /* ---------- lá thư ---------- */
 function letter(){
-  let h=0;const name=st.name.trim();for(const c of name)h=(h*31+c.codePointAt(0))>>>0;h%=997;
-  const c=me(),v=st.v,n=Object.values(yearText)[st.year],w=Object.values(wantText)[st.want];
-  return {hi:c.k?`Kính gửi ${c.g} ${name},`:c.g==='bạn'?`${name} thân mến,`:`${up(c.g)} ${name} thân mến,`,
+  let h=0;for(const c of st.name)h=(h*31+c.codePointAt(0))>>>0;h%=997;
+  const c=me(),v=st.v,n=Object.values(years)[st.year],w=Object.values(wants)[st.want];
+  return {hi:c.k?`Kính gửi ${c.g} ${st.name},`:c.g==='bạn'?`${st.name} thân mến,`:`${up(c.g)} ${st.name} thân mến,`,
     body:[fill(opens[(h+v)%3]),fill(n[(h+v)%2],st.yearT.trim()),fill(w[((h>>1)+v+(v>>1))%2],st.wantT.trim()),fill(ends[(h+v*2)%3]+(c.k?' ạ!':' nhé!'))],
     bye:c.k?'Kính thư,':'Thân mến,'};
 }
 
-/* ---------- tờ giấy ---------- */
-const opt=(sel,list)=>{sel.replaceChildren();const o=document.createElement('option');o.value='-1';o.textContent='bấm chọn';sel.append(o);list.forEach((x,i)=>{const e=document.createElement('option');e.value=i;e.textContent=x.n;sel.append(e)})};
-opt($('call'),calls);opt($('year'),years);opt($('want'),wants);
-const ruler=document.createElement('canvas').getContext('2d');
-function fit(sel){const c=getComputedStyle(sel);ruler.font=`${c.fontSize} ${c.fontFamily}`;sel.style.width=Math.ceil(ruler.measureText(sel.options[sel.selectedIndex]?.text||'').width+30)+'px';sel.classList.toggle('blank',sel.value==='-1')}
-const fitAll=()=>['call','year','want'].forEach(k=>fit($(k)));
-let was4=0;
-function paint(){
-  const over=st.step===4,n=over?4:done().filter(Boolean).length;
-  $('note').hidden=over;$('got').hidden=!over;
-  $('nm').value!==st.name&&($('nm').value=st.name);
-  for(const k of ['call','year','want'])$(k).value=String(st[k]);
-  for(const k of ['year','want']){$(k+'L').hidden=st[k]!==own[k];if($(k+'T').value!==st[k+'T'])$(k+'T').value=st[k+'T']}
-  fitAll();
-  if(over){$('ready').textContent=me().k?`Dạ, thư của ${me().g} ${st.name} đây ạ`:`${ME} viết cho ${st.name} rồi nè`;
-    $('wish').textContent=st.last<0?fill('Trên cây còn giấu 12 câu nữa, bấm vào mấy trái châu thử {e}.'):fill(wishes[st.last])}
-  document.querySelectorAll('.orn').forEach((g,i)=>g.classList.toggle('on',lit.indexOf(i)<n*3));
-  $('halo').style.opacity=n/4*.55;$('hero').classList.toggle('full',n===4);
-  if(n>was4){lit.slice(was4*3,n*3).forEach((i,k)=>{burst(...at($('orns').children[i]),10);if(playing)note(72+[0,4,7][k%3]+n*2,ac.currentTime+k*.1,.14)});if(n===4)burst(...at($('rays')),90)}
-  was4=n;
+/* ---------- bốn câu hỏi ---------- */
+const qs=[null,
+ {q:()=>`${ME} gọi ${st.name} là gì ta?`,o:['Bạn','Anh','Chị','Em','Thầy','Cô giáo','Cô','Chú','Bác'],k:'call'},
+ {q:()=>fill('Năm nay {g} sao rồi')+(me().k?' ạ?':'?'),o:['Vui lắm','Hơi mệt','Bận tối mặt','Thay đổi nhiều thứ','Bình thường thôi','Để tự ghi'],k:'year',own:5},
+ {q:()=>fill('Sang năm {g} mong gì nhất')+(me().k?' ạ?':'?'),o:['Khoẻ là được','Học đỡ khổ','Công việc ổn','Có người yêu','Có thêm tiền','Cả nhà bình an','Để tự ghi'],k:'want',own:6}];
+function paint(focus){
+  const a=$('ask'),s=st.step;a.replaceChildren();
+  const add=(tag,txt,p=a,cls='')=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;p.append(e);return e};
+  const h=add('h2',s===0?'Bạn tên gì nè?':s<4?qs[s].q():`Thư của ${st.name} tới rồi nè`);h.tabIndex=-1;
+  if(s===0){
+    const f=add('form'),i=add('input','',f),b=add('button','Tiếp',f,'main');
+    i.id='nm';i.type='text';i.maxLength=24;i.placeholder='Tên của bạn';i.autocomplete='given-name';i.setAttribute('aria-label','Tên của bạn');i.value=st.name;
+    i.oninput=()=>{st.name=i.value;keep()};
+    f.onsubmit=e=>{e.preventDefault();const n=i.value.trim().replace(/\s+/g,' ');if(!n){i.focus();p.textContent='Khoan, chưa ghi tên kìa.';return}
+      st.name=n.replace(/(^|\s)\p{L}/gu,x=>x.toUpperCase());i.blur();go(1)};
+    const p=add('p',`${ME} hỏi 4 câu thôi, xong là có thư liền. Bạn ghi gì cũng chỉ nằm trên máy bạn.`,a,'small');
+  }else if(s<4){
+    const {k,o,own}=qs[s],next=()=>{go(s+1);if(s===3){st.v=0;setTimeout(openMail,calm?0:1100)}};
+    if(own&&st[k]===own){ /* tự ghi */
+      const f=add('form'),i=add('input','',f);add('button',s===3?'Xong':'Tiếp',f,'main');
+      i.id='nm';i.type='text';i.maxLength=40;i.placeholder='ghi gì cũng được';i.autocomplete='off';i.setAttribute('aria-label',h.textContent);i.value=st[k+'T'];
+      i.oninput=()=>{st[k+'T']=i.value;keep()};
+      f.onsubmit=e=>{e.preventDefault();if(!i.value.trim()){i.focus();return}i.blur();next()};
+      add('button','Thôi, xem gợi ý',a,'quiet').onclick=()=>{st[k]=-1;keep();paint(1)};
+    }else{
+      const c=add('div','',a,'chips');
+      o.forEach((x,i)=>{const b=add('button',x,c,i===own?'own':'');b.setAttribute('aria-pressed',st[k]===i);b.onclick=()=>{st[k]=i;if(i===own){keep();paint();$('nm').focus()}else next()}});
+    }
+  }else{
+    const p=add('p',st.last<0?fill('Trên cây còn giấu 12 câu nữa, bấm thử mấy trái châu {e}.'):fill(wishes[st.last]));p.id='wish';p.setAttribute('aria-live','polite');
+    const r=add('div','',a,'row');r.style.gap='10px';
+    add('button','Mở thư',r,'main').onclick=openMail;
+    add('button','Thư cho người khác',r).onclick=()=>{Object.assign(st,{name:'',call:-1,year:-1,want:-1,yearT:'',wantT:'',step:0,v:0,last:-1});keep();paint(1)};
+  }
+  $('back').hidden=s===0||s===4;$('count').textContent=['Có 4 câu thôi','Còn 3 câu','Còn 2 câu','Câu cuối nè',''][s];$('count').hidden=s===4;
+  document.querySelectorAll('.orn').forEach((g,i)=>g.classList.toggle('on',lit.indexOf(i)<s*3));
+  $('halo').style.opacity=s/4*.55;$('hero').classList.toggle('full',s===4);
+  [...$('bar').children].forEach((b,i)=>b.classList.toggle('on',i<s));
+  if(focus)h.focus({preventScroll:true});
 }
 const at=e=>{const b=e.getBoundingClientRect(),h=$('hero').getBoundingClientRect();return [b.left+b.width/2-h.left,b.top+b.height/2-h.top]};
-$('nm').addEventListener('input',e=>{st.name=e.target.value;keep()});
-$('nm').addEventListener('change',()=>{st.name=st.name.trim().replace(/\s+/g,' ').replace(/(^|\s)\p{L}/gu,x=>x.toUpperCase());keep();paint()});
-for(const k of ['call','year','want'])$(k).addEventListener('change',e=>{st[k]=+e.target.value;$('miss').textContent='';keep();paint();if(st[k]===own[k])$(k+'T').focus()});
-for(const k of ['year','want']){$(k+'T').addEventListener('input',e=>{st[k+'T']=e.target.value;keep()});$(k+'T').addEventListener('change',paint)}
-$('note').addEventListener('submit',e=>{
-  e.preventDefault();document.activeElement?.blur();
-  const i=done().indexOf(false);
-  if(i>=0){$('miss').textContent=['Khoan, chưa ghi tên kìa.','Còn chỗ trống kìa.','Còn chỗ trống kìa.','Còn chỗ trống kìa.'][i];const k=['nm','call','year','want'][i];(i>1&&st[k]===own[k]?$(k+'T'):$(k)).focus();return}
-  $('miss').textContent='';st.step=4;st.v=0;st.last=-1;keep();paint();setTimeout(openMail,calm?0:700);
-});
-$('read').onclick=()=>openMail();
-$('more').onclick=()=>{Object.assign(st,{name:'',call:-1,year:-1,want:-1,yearT:'',wantT:'',step:0,v:0,last:-1});keep();paint()};
+function go(s){
+  const more=s>st.step;st.step=s;keep();paint(1);
+  if(more){lit.slice(s*3-3,s*3).forEach((i,k)=>{burst(...at($('orns').children[i]),12);if(playing)note(72+[0,4,7][k]+(s-1)*2,ac.currentTime+k*.1,.16)});if(s===4)burst(...at($('rays')),110)}
+}
+$('back').onclick=()=>go(st.step-1);
 function tap(i){
-  const g=$('orns').children[i],on=g.classList.contains('on');g.classList.remove('on','sw');void g.getBoundingClientRect();
+  const g=$('orns').children[i];g.classList.remove('on','sw');void g.getBoundingClientRect();
   if(playing)note(72+[0,2,4,7,9,12,14,16,19,21,24,26][i],ac.currentTime,.16);
   if(st.step===4){st.last=i;keep();burst(...at(g),10);$('wish').textContent=fill(wishes[i])}
-  g.classList.add('sw');g.classList.toggle('on',on);
+  g.classList.add('sw');g.classList.toggle('on',lit.indexOf(i)<st.step*3);
 }
 $('orns').addEventListener('click',e=>{const g=e.target.closest('.orn');if(g)tap(+g.dataset.i)});
 $('orns').addEventListener('keydown',e=>{const g=e.target.closest('.orn');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tap(+g.dataset.i)}});
@@ -356,9 +359,9 @@ function load(){
 }
 function pump(){while(true){if(qi>=queue.length){qi=0;t0+=len}const [t,m,v]=queue[qi];if(t0+t>ac.currentTime+.4)return;if(t0+t>ac.currentTime-.05)note(m,Math.max(t0+t,ac.currentTime),v);qi++}}
 function stopMusic(){playing=false;clearInterval(timer);if(out){out.gain.setTargetAtTime(0,ac.currentTime,.05)}ui()}
-function ui(){$('music').textContent=playing?'tắt nhạc':'bật nhạc';$('music').setAttribute('aria-pressed',playing);$('next').hidden=!playing}
+function ui(){$('music').textContent=playing?'Tắt nhạc':'Bật nhạc';$('music').setAttribute('aria-pressed',playing);$('next').hidden=!playing}
 function startMusic(){
-  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{$('music').textContent='máy này không phát được nhạc';return}
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{$('count').textContent='Trình duyệt này không phát được nhạc.';return}
   out?.disconnect();out=ac.createGain();out.gain.value=.8;out.connect(ac.destination);
   clearInterval(timer);load();pump();timer=setInterval(pump,120);playing=true;ui();
 }
@@ -435,14 +438,13 @@ $('close').onclick=()=>$('dlg').close();
 function start(d){
   let old=d?.st;if(!old)try{old=JSON.parse(localStorage.getItem('noel2026'))}catch{}
   if(old&&typeof old==='object'){
-    for(const k of ['name','yearT','wantT'])if(typeof old[k]==='string')st[k]=old[k].slice(0,40);
-    [['call',calls],['year',years],['want',wants],['song',songs],['last',wishes]].forEach(([k,a])=>{if(a[old[k]])st[k]=old[k]});
+    if(typeof old.name==='string')st.name=old.name.slice(0,24);
+    for(const k of ['yearT','wantT'])if(typeof old[k]==='string')st[k]=old[k].slice(0,40);
+    [['call',calls],['year',Object.keys(years)],['want',Object.keys(wants)],['song',songs],['last',wishes]].forEach(([k,a])=>{if(a[old[k]])st[k]=old[k]});
     if(old.v>0)st.v=old.v|0;
-    st.step=old.step===4&&done().every(Boolean)?4:0;
+    const max=!st.name.trim()?0:st.call<0?1:st.year<0||st.year===5&&!st.yearT.trim()?2:st.want<0||st.want===6&&!st.wantT.trim()?3:4;st.step=Math.min(old.step|0,max);
   }
-  document.querySelectorAll('[data-me]').forEach(e=>e.textContent=ME);
-  was4=st.step===4?4:done().filter(Boolean).length;
-  paint();ui();document.fonts?.load('21px Mynerve','bấm chọn').then(fitAll).catch(()=>{});
+  paint();ui();
 }
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({st}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
