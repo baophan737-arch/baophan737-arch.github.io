@@ -15,6 +15,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2304050a'/%3E%3Cpath d='M16 5L25 26H7Z' fill='%23ffd98a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://open.spotify.com">
+<script>window.onSpotifyIframeApiReady=a=>{window.__sp=a}</script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mynerve&display=swap">
 <style>
 :root{color-scheme:dark;--vang:#ffd98a;--kem:#fff3d6;--dem:#04050a;--muc:#24425f}
@@ -35,6 +38,7 @@ button.chu{border:0;min-height:44px;padding:4px 10px;font-size:19px;color:#e9cf9
 #duoi #tiep{background:#04050ab0}
 #nen{position:fixed;z-index:4;left:10px;right:10px;bottom:max(8px,env(safe-area-inset-bottom));min-height:80px;display:flex;justify-content:center;align-items:center;gap:4px;pointer-events:none}
 #nen>*{pointer-events:auto}
+#nen #nghe{position:absolute;bottom:84px;left:0;right:0;text-align:center;font-size:19px;color:var(--vang);background:#04050ae6;padding:6px 10px;border-radius:12px;pointer-events:none}
 #bai{flex:1;max-width:340px;height:80px;border-radius:12px;overflow:hidden;opacity:0;transition:opacity .6s}#bai.co{opacity:1}
 #bai iframe{display:block;border:0;border-radius:12px}
 #nhac{flex:none;background:#04050acc;border-radius:12px}
@@ -57,7 +61,7 @@ button.chu{border:0;min-height:44px;padding:4px 10px;font-size:19px;color:#e9cf9
 <canvas id="hat" role="img" aria-label="Cây thông Noel bằng hạt ánh vàng, chạm vào thì hạt xếp thành hình một người đứng bên cây đèn"></canvas>
 <h1 id="tren">Có cái này cho bạn</h1>
 <div id="duoi"><button id="tiep">mở ra coi</button></div>
-<div id="nen"><div id="bai" hidden><div id="spot"></div></div><button id="nhac" class="chu" aria-pressed="true" hidden>tắt nhạc</button></div>
+<div id="nen"><p id="nghe" hidden>bấm nút phát ở dưới để nghe nhạc nha</p><div id="bai" hidden><div id="spot"></div></div><button id="nhac" class="chu" aria-pressed="true" hidden>tắt nhạc</button></div>
 
 <div id="la" hidden>
   <article class="thu">
@@ -181,7 +185,8 @@ function khung(now){
   else ve2d(t);
   if(!document.hidden)requestAnimationFrame(khung);
 }
-document.addEventListener('visibilitychange',()=>{luc=performance.now();if(!document.hidden){truoc=performance.now();requestAnimationFrame(khung)}if(buoc>=0&&muon&&!spDang)document.hidden?am.pause():am.play().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{luc=performance.now();if(!document.hidden){truoc=performance.now();requestAnimationFrame(khung)}
+  if(document.hidden){if(dang){tam=true;dang=false;try{sp.pause()}catch{}}}else if(tam){tam=false;try{sp.resume()}catch{}}});
 
 let hen=0;const chu=(tren,nut,sau=0)=>{$('tren').classList.add('an');$('duoi').classList.add('an');clearTimeout(hen);hen=setTimeout(()=>{$('tren').textContent=tren;$('tiep').textContent=nut;$('tren').classList.remove('an');$('duoi').classList.remove('an')},calm?0:sau)};
 function cay(){buoc=0;$('la').hidden=true;doi('mo',1,900);doi('B',0,2600);chu(`${TEN||'Bạn'} ơi, Noel này mình làm cho bạn một cái cây.`,'chạm vào cây thử',S.A<1?3600:1500);if(S.A<1)doi('A',1,4600)}
@@ -203,35 +208,30 @@ const dap={co:'Vậy nhắn mình giờ nha. Trang này không báo về cho mì
 for(const k in dap)$(k).onclick=()=>{$('dap').textContent=dap[k];for(const j in dap){$(j).setAttribute('aria-pressed',j===k);$(j).classList.toggle('dam',j===k)}};
 
 /* ================= nhạc =================
-   Đêm thánh vô cùng (giai điệu 1818), phối piano và dàn dây riêng cho trang này.
-   Trình duyệt thường chặn nhạc tự phát, nên thử phát ngay, nếu bị chặn thì chờ cú chạm "mở ra coi". */
-const am=new Audio('nhac.mp3');am.loop=true;am.preload='auto';let muon=true,rf=0,spDang=false;
-function toDan(den,ms){cancelAnimationFrame(rf);const tu=am.volume,t0=performance.now();const b=n=>{const u=Math.min(1,(n-t0)/ms);am.volume=tu+(den-tu)*u;if(u<1)rf=requestAnimationFrame(b);else if(!den)am.pause()};rf=requestAnimationFrame(b)}
-const nhanNut=()=>{$('nhac').textContent=muon?'tắt nhạc':'bật nhạc';$('nhac').setAttribute('aria-label',(muon?'tắt nhạc':'bật nhạc')+(muon&&spDang?', đang phát Sakura Tears':muon&&!am.paused?', đang phát Đêm thánh vô cùng':''));$('nhac').setAttribute('aria-pressed',muon)};
-const phatNhac=(am0=.15)=>{am.volume=am0;return am.play().then(()=>{toDan(.85,1800);return true},()=>false)};
-
-/* "Sakura Tears" của Snigellin, phát bằng trình phát chính thức của Spotify.
-   Chưa đăng nhập Spotify thì chỉ nghe được đoạn ngắn; hết đoạn thì bản piano nối vào. */
+   "Sakura Tears" của Snigellin, phát bằng trình phát chính thức của Spotify.
+   Mở trang là thử phát ngay; trình duyệt chặn thì phát ở cú chạm đầu tiên. Hết đoạn thì phát lại. */
 const BAI='spotify:track:4FUPkl2EJ1mD5raItqSShB';
-let sp=null,spMo=false,cho=0,vt=-1,luc=0;am.addEventListener('playing',()=>nhanNut());
+let sp=null,muon=true,dang=false,tam=false,vt=-1,luc=0,cho=0;
+const nhanNut=()=>{$('nhac').textContent=muon?'tắt nhạc':'bật nhạc';$('nhac').setAttribute('aria-pressed',muon)};
+const nhac=()=>{if(muon&&sp&&!dang)try{sp.play()}catch{}};
+function lap(){dang=false;if(!muon||document.hidden)return;try{sp.restart()}catch{}setTimeout(()=>{if(!dang)nhac()},700)}
 window.onSpotifyIframeApiReady=api=>{$('bai').hidden=false;api.createController($('spot'),{uri:BAI,width:'100%',height:80},c=>{
-  c.addListener('ready',()=>{sp=c;$('bai').classList.add('co');if(spMo&&muon&&!spDang)c.play()});
-  c.addListener('playback_update',e=>{const d=e.data,dang=!d.isPaused&&d.position>0;if(d.position!==vt){vt=d.position;luc=performance.now()}
-    if(dang&&!spDang){spDang=true;clearTimeout(cho);muon=true;nhanNut();toDan(0,700)}
-    else if(d.isPaused&&spDang){spDang=false;nhanNut();/* hết đoạn thì nối piano; còn nếu người xem tự bấm dừng trong khung Spotify thì để yên */
-      const het=d.position<300||d.duration-d.position<900||(d.position>28000&&d.position<31500)||document.activeElement?.tagName!=='IFRAME';if(het&&muon&&buoc>=0&&!document.hidden)phatNhac(.02)}});
+  c.addListener('ready',()=>{sp=c;$('bai').classList.add('co');nhac()});
+  c.addListener('playback_update',e=>{const d=e.data,chay=!d.isPaused&&d.position>0&&d.position!==vt;
+    if(d.position!==vt){vt=d.position;luc=performance.now()}
+    if(chay&&!dang){dang=true;muon=true;nhanNut();clearTimeout(cho);$('nghe').hidden=true;if(buoc<0)mo()}
+    else if(d.isPaused&&dang){dang=false;if(d.position<300||d.duration-d.position<900)lap()}});
 })};
-{const k=document.createElement('script');k.src='https://open.spotify.com/embed/iframe-api/v1';k.async=true;document.body.append(k)}
-/* bản nghe thử dừng mà Spotify không báo: vị trí đứng yên quá 2,4 giây thì coi như hết */
-setInterval(()=>{if(spDang&&!document.hidden&&performance.now()-luc>2400){spDang=false;nhanNut();if(muon&&buoc>=0)phatNhac(.02)}},400);
-/* chạm "mở ra coi": gọi Spotify trước, piano chạy thật nhỏ để giữ quyền phát; 3 giây không thấy Spotify thì piano lên tiếng */
-function moNhac(){if(!muon)return;spMo=true;if(am.paused){am.volume=.02;am.play().catch(()=>{})}
-  if(sp){try{sp.play()}catch{}}clearTimeout(cho);cho=setTimeout(()=>{if(!spDang&&muon)am.paused?phatNhac():toDan(.85,1500)},sp?3000:1200)}
-$('nhac').onclick=()=>{muon=!muon;nhanNut();clearTimeout(cho);if(muon)sp?moNhac():phatNhac();else{if(spDang)try{sp.pause()}catch{}spDang=false;toDan(0,500)}};
+if(window.__sp)window.onSpotifyIframeApiReady(window.__sp);
+/* bản nghe thử dừng mà Spotify không báo: vị trí đứng yên 1,6 giây thì phát lại từ đầu */
+setInterval(()=>{if(dang&&!document.hidden&&performance.now()-luc>1600)lap()},300);
+addEventListener('pointerdown',nhac);addEventListener('keydown',nhac);
+function moNhac(){nhac();clearTimeout(cho);cho=setTimeout(()=>{if(!dang&&muon&&sp)$('nghe').hidden=false},4500)}
+$('nhac').onclick=()=>{muon=!muon;nhanNut();clearTimeout(cho);$('nghe').hidden=true;if(muon)moNhac();else{dang=false;try{sp?.pause()}catch{}}};
 nhanNut();
 
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({buoc}));
-function dau(d){requestAnimationFrame(n=>{truoc=n;khung(n)});if(d?.buoc>0){S.A=1;cay();if(d.buoc===2)thu();else hinh();return}phatNhac().then(ok=>ok&&buoc<0&&setTimeout(mo,900))}
+function dau(d){requestAnimationFrame(n=>{truoc=n;khung(n)});if(d?.buoc>0){S.A=1;cay();if(d.buoc===2)thu();else hinh();}}
 hot?.ready?hot.ready(dau):dau();
 }
 </script>
