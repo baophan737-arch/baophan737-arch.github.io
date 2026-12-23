@@ -15,9 +15,6 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2304050a'/%3E%3Cpath d='M16 5L25 26H7Z' fill='%23ffd98a'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://open.spotify.com">
-<script>window.onSpotifyIframeApiReady=a=>{window.__sp=a}</script>
-<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mynerve&display=swap">
 <style>
 :root{color-scheme:dark;--vang:#ffd98a;--kem:#fff3d6;--dem:#04050a;--muc:#24425f}
@@ -33,23 +30,19 @@ button.chu{border:0;min-height:44px;padding:4px 10px;font-size:19px;color:#e9cf9
 #hat{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
 #hat:active{cursor:grabbing}
 #tren{position:fixed;z-index:2;left:0;right:0;top:max(4.5svh,env(safe-area-inset-top));padding:0 24px;text-align:center;font-size:clamp(28px,7.400vw,46px);line-height:1.2;pointer-events:none;text-shadow:0 0 14px #000,0 0 4px #000;transition:opacity .7s}
-#duoi{position:fixed;z-index:2;left:0;right:0;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 92px);display:grid;justify-items:center;gap:2px;transition:opacity .7s;pointer-events:none}
+#duoi{position:fixed;z-index:2;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:2px;transition:opacity .7s;pointer-events:none}
 #duoi button{pointer-events:auto}
 #duoi #tiep{background:#04050ab0}
-#nen{position:fixed;z-index:4;left:10px;right:10px;bottom:max(8px,env(safe-area-inset-bottom));min-height:80px;display:flex;justify-content:center;align-items:center;gap:4px;pointer-events:none}
-#nen>*{pointer-events:auto}
-#nen #nghe{position:absolute;bottom:84px;left:0;right:0;text-align:center;font-size:19px;color:var(--vang);background:#04050ae6;padding:6px 10px;border-radius:12px;pointer-events:none}
-#bai{flex:1;max-width:340px;height:80px;border-radius:12px;overflow:hidden;opacity:0;transition:opacity .6s}#bai.co{opacity:1}
-#bai iframe{display:block;border:0;border-radius:12px}
-#nhac{flex:none;background:#04050acc;border-radius:12px}
 .an{opacity:0!important}.an button{pointer-events:none!important}
-#la{position:fixed;inset:0;z-index:3;overflow:auto;padding:30px 16px 120px;background:#04050a8c;animation:hien .9s ease-out both}
+#la{position:fixed;inset:0;z-index:3;overflow:auto;padding:30px 16px 50px;background:#04050a8c;animation:hien .9s ease-out both}
 @keyframes hien{from{opacity:0}}
 .thu{position:relative;max-width:560px;margin:auto;padding:34px 26px 30px;background:#fffdf5;color:var(--muc);box-shadow:0 0 90px #ffd27a4d;transform:rotate(-.6deg);animation:len 1s .15s ease-out both}
 @keyframes len{from{transform:translateY(60px) rotate(1.5deg);opacity:0}}
 .thu p{margin-bottom:15px;text-wrap:pretty}
 .thu .ky{font-size:36px;text-align:right;padding-right:18px;margin:6px 0 14px;line-height:1.2}
 .thu svg{position:absolute;right:20px;top:18px;width:54px}
+.nhac{max-width:400px;margin:34px auto 0;text-align:center;text-shadow:0 0 10px #000}.nhac p{margin-bottom:8px}
+.nhac iframe{display:block;border:0;border-radius:12px}
 .ru{text-align:center;margin:42px auto 0;max-width:560px;text-shadow:0 0 10px #000}
 .ru>p:first-child{font-size:clamp(30px,7.600vw,42px);line-height:1.2;margin-bottom:18px}
 .ru div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
@@ -61,8 +54,6 @@ button.chu{border:0;min-height:44px;padding:4px 10px;font-size:19px;color:#e9cf9
 <canvas id="hat" role="img" aria-label="Cây thông Noel bằng hạt ánh vàng, chạm vào thì hạt xếp thành hình một người đứng bên cây đèn"></canvas>
 <h1 id="tren">Có cái này cho bạn</h1>
 <div id="duoi"><button id="tiep">mở ra coi</button></div>
-<div id="nen"><p id="nghe" hidden>bấm nút phát ở dưới để nghe nhạc nha</p><div id="bai" hidden><div id="spot"></div></div><button id="nhac" class="chu" aria-pressed="true" hidden>tắt nhạc</button></div>
-
 <div id="la" hidden>
   <article class="thu">
     <svg viewBox="0 0 54 60" fill="none" stroke="#24425f" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 12Q22 21 16 26Q20 27 23 25Q17 35 10 40Q15 42 19 39Q13 47 6 51Q17 54 26 52Q38 54 49 50Q40 46 35 39Q40 41 44 38Q36 33 31 25Q35 27 38 25Q31 20 27 12M27 2L27.500 9M22.500 4.500L31.500 7.500M31 3L23 8.500"/></svg>
@@ -74,6 +65,8 @@ button.chu{border:0;min-height:44px;padding:4px 10px;font-size:19px;color:#e9cf9
     <p class="ky">Bảo</p>
     <p style="margin:0">Tái bút: link này mình chỉ gửi cho một người thôi.</p>
   </article>
+  <div class="nhac"><p>Đọc thư mà nghe bài này là hợp nè</p>
+    <iframe id="spot" title="Sakura Tears của Snigellin trên Spotify" src="https://open.spotify.com/embed/track/4FUPkl2EJ1mD5raItqSShB" width="100%" height="80" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
   <div class="ru">
     <p>Noel này đi dạo một vòng nữa không?</p>
     <div><button id="co" class="dam">Đi chứ</button><button id="coi">Để coi lịch đã</button></div>
@@ -136,7 +129,7 @@ for(const [i,p,sp,cc] of [[N-2,[(194-120)*HE,(217-42)*HE,.2],1.9,[.95,.66,.3]],[
 }
 
 const cv=$('hat');let gl=null,U={},W=1,H=1,dp=1,c2=null;
-const KC=7,NUA=3.2; /* khoảng cách máy quay, nửa chiều cao nhìn thấy */
+const KC=7,NUA=2.85; /* khoảng cách máy quay, nửa chiều cao nhìn thấy */
 const S={A:0,B:0,mo:1,xoay:0,nghieng:0,vx:0};
 const VS=`precision highp float;attribute vec3 aT,aG,aP,cT,cP;attribute vec4 m;attribute float k;uniform float A,B,t,xoay,ng,px,mo;uniform vec2 F;varying vec3 v;varying float vb,vh;
 vec3 ry(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(p.x*c+p.z*s,p.y,p.z*c-p.x*s);}
@@ -145,7 +138,7 @@ void main(){vec3 T=aT,P=aP;if(k==1.||k==5.){float r=t*(.1+.03*m.y);T.y=mod(T.y-r
 T=ry(T,xoay);P=ry(P,ng);vec3 G=ry(aG,xoay*.7);float a=e(A,m.x),b=e(B,fract(m.x*7.31));
 vec3 q=mix(G,T,a);float s1=sin(3.1416*a)*(1.-b);q+=s1*vec3(sin(m.y*3.),.35*cos(m.y*5.),cos(m.y*2.))*.35;
 q=mix(q,P,b);float s=k==4.?0.:sin(3.1416*b);q+=s*vec3(sin(m.y*3.+t*.8)*.85,cos(m.y*5.+t*.6)*.6,cos(m.y*2.+t*.7)*.9);
-q.y-=mix(.18,-.25,B);float w=7.-q.z,tw=.68+.32*sin(t*(1.2+m.y*.5)+m.y*9.);if(k==2.)tw=.72+.5*pow(.5+.5*sin(t*1.7+m.y*4.),4.);
+q.y-=mix(.42,.03,B);float w=7.-q.z,tw=.68+.32*sin(t*(1.2+m.y*.5)+m.y*9.);if(k==2.)tw=.72+.5*pow(.5+.5*sin(t*1.7+m.y*4.),4.);
 float lp=k==3.||k==4.?.9+.1*sin(t*2.1)+.05*sin(t*7.3):.94+.06*sin(t*1.5+m.y*7.);
 v=mix(cT*tw*mix(.75,1.,a),cP*lp,b)*mo;vb=k==4.||k==1.?0.:b;vh=k==4.?2.:k==2.?1.-b:0.;
 gl_Position=vec4(q.x*F.x,q.y*F.y,0.,w);gl_PointSize=max(1.,mix(m.z,m.w,b)*px/w);}`;
@@ -170,7 +163,7 @@ function ve2d(t){ /* máy không có WebGL: vẽ bớt hạt bằng canvas thư�
   const f=H*dp/2/NUA*KC*Math.min(1,W/H/.47),b0=S.B,ca=Math.cos(S.xoay),sa=Math.sin(S.xoay);c2.globalCompositeOperation='source-over';c2.fillStyle='#04050a';c2.fillRect(0,0,cv.width,cv.height);c2.globalCompositeOperation=b0>.6?'source-over':'lighter';
   for(let i=0;i<N-2;i+=b0>.05?1:2){const j=i*3,a=em(S.A,m[i*4]),b=em(b0,m[i*4]*7.31%1),X=aG[j]+(aT[j]-aG[j])*a,Y=aG[j+1]+(aT[j+1]-aG[j+1])*a,Z=aG[j+2]+(aT[j+2]-aG[j+2])*a;let x=X*ca+Z*sa,y=Y,z=Z*ca-X*sa;x+=(aP[j]-x)*b;y+=(aP[j+1]-y)*b;z+=(aP[j+2]-z)*b;
     const w=KC-z,s=Math.max(1.2,(m[i*4+2]+(m[i*4+3]-m[i*4+2])*b)*f/w*(kd[i]===2?.5:1)),q=k=>Math.min(255,(cT[j+k]+(cP[j+k]-cT[j+k])*b)*255*S.mo)|0;
-    c2.fillStyle=`rgb(${q(0)},${q(1)},${q(2)})`;c2.fillRect(cv.width/2+x*f/w-s/2,cv.height/2-(y-.18+.43*b0)*f/w-s/2,s,s)}
+    c2.fillStyle=`rgb(${q(0)},${q(1)},${q(2)})`;c2.fillRect(cv.width/2+x*f/w-s/2,cv.height/2-(y-.42+.39*b0)*f/w-s/2,s,s)}
 }
 
 /* ================= chuyển cảnh ================= */
@@ -185,16 +178,16 @@ function khung(now){
   else ve2d(t);
   if(!document.hidden)requestAnimationFrame(khung);
 }
-document.addEventListener('visibilitychange',()=>{luc=performance.now();if(!document.hidden){truoc=performance.now();requestAnimationFrame(khung)}
-  if(document.hidden){if(dang){tam=true;dang=false;try{sp.pause()}catch{}}}else if(tam){tam=false;try{sp.resume()}catch{}}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){truoc=performance.now();requestAnimationFrame(khung)}
+});
 
 let hen=0;const chu=(tren,nut,sau=0)=>{$('tren').classList.add('an');$('duoi').classList.add('an');clearTimeout(hen);hen=setTimeout(()=>{$('tren').textContent=tren;$('tiep').textContent=nut;$('tren').classList.remove('an');$('duoi').classList.remove('an')},calm?0:sau)};
 function cay(){buoc=0;$('la').hidden=true;doi('mo',1,900);doi('B',0,2600);chu(`${TEN||'Bạn'} ơi, Noel này mình làm cho bạn một cái cây.`,'chạm vào cây thử',S.A<1?3600:1500);if(S.A<1)doi('A',1,4600)}
 function hinh(){buoc=1;doi('B',1,3800);S.nghieng=0;chu('Nhìn quen không?','còn cái này nữa',4100)}
 function thu(){buoc=2;$('tren').classList.add('an');$('duoi').classList.add('an');clearTimeout(hen);doi('mo',.5,1200);$('la').hidden=false;$('la').scrollTop=0;$('chao').tabIndex=-1;$('chao').focus({preventScroll:true})}
-function mo(){if(buoc>=0)return;$('nhac').hidden=false;moNhac();cay()}
+function mo(){if(buoc<0)cay()}
 $('tiep').onclick=()=>buoc<0?mo():buoc===0?hinh():buoc===1&&thu();
-$('lai').onclick=()=>{$('dap').textContent='';cay()};
+$('lai').onclick=()=>{$('spot').src=$('spot').src;/* dừng nhạc khi rời lá thư */$('dap').textContent='';cay()};
 
 /* kéo để xoay, chạm để biến hình */
 let x0=0,x1=0,di=0;
@@ -206,29 +199,6 @@ cv.addEventListener('pointerup',tha);cv.addEventListener('pointercancel',tha);
 /* lời rủ: chỉ hiện trên máy người xem, không gửi đi đâu */
 const dap={co:'Vậy nhắn mình giờ nha. Trang này không báo về cho mình được đâu.',coi:'Không sao, rảnh lúc nào nhắn mình lúc đó. Mình rủ hoài mà.'};
 for(const k in dap)$(k).onclick=()=>{$('dap').textContent=dap[k];for(const j in dap){$(j).setAttribute('aria-pressed',j===k);$(j).classList.toggle('dam',j===k)}};
-
-/* ================= nhạc =================
-   "Sakura Tears" của Snigellin, phát bằng trình phát chính thức của Spotify.
-   Mở trang là thử phát ngay; trình duyệt chặn thì phát ở cú chạm đầu tiên. Hết đoạn thì phát lại. */
-const BAI='spotify:track:4FUPkl2EJ1mD5raItqSShB';
-let sp=null,muon=true,dang=false,tam=false,vt=-1,luc=0,cho=0;
-const nhanNut=()=>{$('nhac').textContent=muon?'tắt nhạc':'bật nhạc';$('nhac').setAttribute('aria-pressed',muon)};
-const nhac=()=>{if(muon&&sp&&!dang)try{sp.play()}catch{}};
-function lap(){dang=false;if(!muon||document.hidden)return;try{sp.restart()}catch{}setTimeout(()=>{if(!dang)nhac()},700)}
-window.onSpotifyIframeApiReady=api=>{$('bai').hidden=false;api.createController($('spot'),{uri:BAI,width:'100%',height:80},c=>{
-  c.addListener('ready',()=>{sp=c;$('bai').classList.add('co');nhac()});
-  c.addListener('playback_update',e=>{const d=e.data,chay=!d.isPaused&&d.position>0&&d.position!==vt;
-    if(d.position!==vt){vt=d.position;luc=performance.now()}
-    if(chay&&!dang){dang=true;muon=true;nhanNut();clearTimeout(cho);$('nghe').hidden=true;if(buoc<0)mo()}
-    else if(d.isPaused&&dang){dang=false;if(d.position<300||d.duration-d.position<900)lap()}});
-})};
-if(window.__sp)window.onSpotifyIframeApiReady(window.__sp);
-/* bản nghe thử dừng mà Spotify không báo: vị trí đứng yên 1,6 giây thì phát lại từ đầu */
-setInterval(()=>{if(dang&&!document.hidden&&performance.now()-luc>1600)lap()},300);
-addEventListener('pointerdown',nhac);addEventListener('keydown',nhac);
-function moNhac(){nhac();clearTimeout(cho);cho=setTimeout(()=>{if(!dang&&muon&&sp)$('nghe').hidden=false},4500)}
-$('nhac').onclick=()=>{muon=!muon;nhanNut();clearTimeout(cho);$('nghe').hidden=true;if(muon)moNhac();else{dang=false;try{sp?.pause()}catch{}}};
-nhanNut();
 
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({buoc}));
 function dau(d){requestAnimationFrame(n=>{truoc=n;khung(n)});if(d?.buoc>0){S.A=1;cay();if(d.buoc===2)thu();else hinh();}}
