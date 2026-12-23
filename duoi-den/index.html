@@ -50,19 +50,19 @@ button.chu{border:0;min-height:44px;padding:4px 10px;font-size:19px;color:#e9cf9
 </head>
 <body>
 <canvas id="hat" role="img" aria-label="Cây thông Noel bằng hạt ánh vàng, chạm vào thì hạt xếp thành hình một người đứng bên cây đèn"></canvas>
-<h1 id="tren" class="an">Gửi bạn,</h1>
-<div id="duoi" class="an"><button id="tiep">chạm vào cây thử</button><button id="nhac" class="chu" aria-pressed="false">bật nhạc</button></div>
+<h1 id="tren">Có cái này cho bạn</h1>
+<div id="duoi"><button id="tiep">mở ra coi</button><button id="nhac" class="chu" aria-pressed="true" style="visibility:hidden">tắt nhạc</button></div>
 
 <div id="la" hidden>
   <article class="thu">
     <svg viewBox="0 0 54 60" fill="none" stroke="#24425f" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 12Q22 21 16 26Q20 27 23 25Q17 35 10 40Q15 42 19 39Q13 47 6 51Q17 54 26 52Q38 54 49 50Q40 46 35 39Q40 41 44 38Q36 33 31 25Q35 27 38 25Q31 20 27 12M27 2L27.500 9M22.500 4.500L31.500 7.500M31 3L23 8.500"/></svg>
     <p id="chao" style="padding-right:64px">Bạn ơi,</p>
-    <p>Giáng sinh vui vẻ nha.</p>
-    <p>Tụi mình đi chơi chung nhiều rồi mà chắc mình chưa nói câu này: mình thích mấy buổi đó lắm. Đi đâu cũng vui, mà đi với bạn thì vui hơn.</p>
-    <p>Cảm ơn bạn đã rủ mình, và chịu đi mỗi lần mình rủ.</p>
-    <p>Chúc bạn sang năm ngủ đủ, cười nhiều, chụp được thật nhiều hình đẹp. Chỗ nào chưa đi thì để dành đó, mình đi chung.</p>
+    <p>Mình định nhắn câu Noel vui vẻ thôi, mà ngồi làm một hồi thành ra cái trang này.</p>
+    <p>Tấm bạn đứng bên cây đèn mình thích lắm, nên mới đem xếp lại bằng mấy ngàn đốm sáng. Đứng xa nhìn vẫn nhận ra bạn liền.</p>
+    <p>Năm nay mình nhớ nhất là mấy buổi đi chơi chung. Về tới nhà lần nào cũng quên nói cảm ơn, nên viết ở đây: cảm ơn bạn nha.</p>
+    <p>Chúc bạn Giáng sinh an lành, sang năm mọi chuyện nhẹ nhàng hơn một chút. Khi nào muốn đi đâu mà chưa có ai đi cùng thì nhắn mình, mình rảnh.</p>
     <p class="ky">Bảo</p>
-    <p style="margin:0">Tái bút: người khác thì mình gửi chung một link. Cái này mình làm riêng cho bạn thôi.</p>
+    <p style="margin:0">Tái bút: link này mình chỉ gửi cho một người thôi.</p>
   </article>
   <div class="ru">
     <p>Noel này đi dạo một vòng nữa không?</p>
@@ -175,48 +175,39 @@ function khung(now){
   else ve2d(t);
   if(!document.hidden)requestAnimationFrame(khung);
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){truoc=performance.now();requestAnimationFrame(khung)}if(ac&&phat)document.hidden?ac.suspend():ac.resume()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){truoc=performance.now();requestAnimationFrame(khung)}if(buoc>=0&&muon)document.hidden?am.pause():am.play().catch(()=>{})});
 
 let hen=0;const chu=(tren,nut,sau=0)=>{$('tren').classList.add('an');$('duoi').classList.add('an');clearTimeout(hen);hen=setTimeout(()=>{$('tren').textContent=tren;$('tiep').textContent=nut;$('tren').classList.remove('an');$('duoi').classList.remove('an')},calm?0:sau)};
-function cay(){buoc=0;$('la').hidden=true;doi('mo',1,900);doi('B',0,2600);chu(`${TEN||'Bạn'} ơi, Noel này mình làm cho bạn một cái cây.`,'chạm vào cây thử',S.A<1?3300:1500);if(S.A<1)doi('A',1,4600)}
-function hinh(){buoc=1;doi('B',1,3800);S.nghieng=0;chu('Nhìn quen không?','còn cái này nữa',4100);if(phat)[72,76,79,84,88].forEach((n,i)=>note(n,ac.currentTime+i*.16,.13))}
+function cay(){buoc=0;$('la').hidden=true;doi('mo',1,900);doi('B',0,2600);chu(`${TEN||'Bạn'} ơi, Noel này mình làm cho bạn một cái cây.`,'chạm vào cây thử',S.A<1?3600:1500);if(S.A<1)doi('A',1,4600)}
+function hinh(){buoc=1;doi('B',1,3800);S.nghieng=0;chu('Nhìn quen không?','còn cái này nữa',4100)}
 function thu(){buoc=2;$('tren').classList.add('an');$('duoi').classList.add('an');clearTimeout(hen);doi('mo',.5,1200);$('la').hidden=false;$('la').scrollTop=0;$('chao').tabIndex=-1;$('chao').focus({preventScroll:true})}
-$('tiep').onclick=()=>buoc===0?hinh():buoc===1&&thu();
+function mo(){if(buoc>=0)return;$('nhac').style.visibility='';if(muon&&am.paused)phatNhac();cay()}
+$('tiep').onclick=()=>buoc<0?mo():buoc===0?hinh():buoc===1&&thu();
 $('lai').onclick=()=>{$('dap').textContent='';cay()};
 
 /* kéo để xoay, chạm để biến hình */
 let x0=0,x1=0,di=0;
 cv.addEventListener('pointerdown',e=>{keo=true;x0=x1=e.clientX;di=0;try{cv.setPointerCapture(e.pointerId)}catch{}});
 cv.addEventListener('pointermove',e=>{if(!keo)return;const d=e.clientX-x1;x1=e.clientX;di+=Math.abs(d);if(S.B<.5){S.xoay+=d*.009;S.vx=d*.45}else S.nghieng=Math.max(-.5,Math.min(.5,S.nghieng+d*.004))});
-const tha=e=>{if(!keo)return;keo=false;if(e.type==='pointerup'&&di<8&&buoc===0&&S.A>.95)hinh()};
+const tha=e=>{if(!keo)return;keo=false;if(e.type==='pointerup'&&di<8){if(buoc<0)mo();else if(buoc===0&&S.A>.95)hinh()}};
 cv.addEventListener('pointerup',tha);cv.addEventListener('pointercancel',tha);
 
 /* lời rủ: chỉ hiện trên máy người xem, không gửi đi đâu */
 const dap={co:'Vậy nhắn mình giờ nha. Trang này không báo về cho mình được đâu.',coi:'Không sao, rảnh lúc nào nhắn mình lúc đó. Mình rủ hoài mà.'};
 for(const k in dap)$(k).onclick=()=>{$('dap').textContent=dap[k];for(const j in dap){$(j).setAttribute('aria-pressed',j===k);$(j).classList.toggle('dam',j===k)}};
 
-/* ================= hộp nhạc: Đêm thánh vô cùng (giai điệu cổ truyền) ================= */
-let ac,out,phat=false,hang=[],qi=0,t0=0,nhip=0,dai=0;
-function note(m,t,v){
-  const f=440*2**((m-69)/12);
-  [[1,1,1.6],[2,.28,.8],[4.07,.1,.25]].forEach(([k,g,d])=>{const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f*k;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v*g,t+.006);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a).connect(out);o.start(t);o.stop(t+d+.05)});
-}
-function soan(){
-  const b=60/92,cao={C:72,D:74,E:76,F:77,G:79,A:81,B:83,c:84,d:86,e:88,f:89},tram={C:48,F:53,G:55};let t=0;hang=[];
-  'G1.5 A.5 G1 E3 G1.5 A.5 G1 E3 d2 d1 B3 c2 c1 G3 A2 A1 c1.5 B.5 A1 G1.5 A.5 G1 E3 A2 A1 c1.5 B.5 A1 G1.5 A.5 G1 E3 d2 d1 f1.5 d.5 B1 c3 e3 c1 G1 E1 G1.5 F.5 D1 C6'.split(' ').forEach(x=>{hang.push([t*b,cao[x[0]],.17]);t+=+x.slice(1)});
-  [...'CCCCGGCCFFCCFFCCGGCCCGCC'].forEach((c,i)=>{const r=tram[c],at=i*3*b;hang.push([at,r,.11],[at+b,r+7,.06],[at+2*b,r+12,.05])});
-  hang.sort((p,q)=>p[0]-q[0]);dai=(t+3)*b;qi=0;t0=ac.currentTime+.12;
-}
-function bom(){while(true){if(qi>=hang.length){qi=0;t0+=dai}const [t,m,v]=hang[qi];if(t0+t>ac.currentTime+.4)return;if(t0+t>ac.currentTime-.05)note(m,Math.max(t0+t,ac.currentTime),v);qi++}}
-$('nhac').onclick=$('nhac2').onclick=()=>{
-  if(phat){phat=false;clearInterval(nhip);out.gain.setTargetAtTime(0,ac.currentTime,.05)}
-  else{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{$('nhac').textContent='máy này không phát được';return}
-    out?.disconnect();out=ac.createGain();out.gain.value=.8;out.connect(ac.destination);soan();bom();nhip=setInterval(bom,120);phat=true}
-  for(const k of ['nhac','nhac2']){$(k).textContent=phat?'tắt nhạc':'bật nhạc';$(k).setAttribute('aria-pressed',phat)}
-};
+/* ================= nhạc =================
+   Đêm thánh vô cùng (giai điệu 1818), phối piano và dàn dây riêng cho trang này.
+   Trình duyệt thường chặn nhạc tự phát, nên thử phát ngay, nếu bị chặn thì chờ cú chạm "mở ra coi". */
+const am=new Audio('nhac.mp3');am.loop=true;am.preload='auto';let muon=true,rf=0;
+function toDan(den,ms){cancelAnimationFrame(rf);const tu=am.volume,t0=performance.now();const b=n=>{const u=Math.min(1,(n-t0)/ms);am.volume=tu+(den-tu)*u;if(u<1)rf=requestAnimationFrame(b);else if(!den)am.pause()};rf=requestAnimationFrame(b)}
+const nhanNut=()=>{for(const k of ['nhac','nhac2']){$(k).textContent=muon?'tắt nhạc':'bật nhạc';$(k).setAttribute('aria-pressed',muon)}};
+const phatNhac=()=>{am.volume=.15;return am.play().then(()=>{toDan(.85,1800);return true},()=>false)};
+$('nhac').onclick=$('nhac2').onclick=()=>{muon=!muon;nhanNut();muon?phatNhac():toDan(0,500)};
+nhanNut();
 
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({buoc}));
-function dau(d){requestAnimationFrame(n=>{truoc=n;khung(n)});if(d?.buoc>0){S.A=1;cay();if(d.buoc===2)thu();else hinh()}else cay()}
+function dau(d){requestAnimationFrame(n=>{truoc=n;khung(n)});if(d?.buoc>0){S.A=1;cay();if(d.buoc===2)thu();else hinh();return}phatNhac().then(ok=>ok&&buoc<0&&setTimeout(mo,900))}
 hot?.ready?hot.ready(dau):dau();
 }
 </script>
