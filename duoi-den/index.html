@@ -205,20 +205,21 @@ for(const k in dap)$(k).onclick=()=>{$('dap').textContent=dap[k];for(const j in 
 /* ================= nhạc =================
    Đêm thánh vô cùng (giai điệu 1818), phối piano và dàn dây riêng cho trang này.
    Trình duyệt thường chặn nhạc tự phát, nên thử phát ngay, nếu bị chặn thì chờ cú chạm "mở ra coi". */
-const am=new Audio('nhac.mp3');am.loop=true;am.preload='auto';let muon=true,rf=0;
+const am=new Audio('nhac.mp3');am.loop=true;am.preload='auto';let muon=true,rf=0,spDang=false;
 function toDan(den,ms){cancelAnimationFrame(rf);const tu=am.volume,t0=performance.now();const b=n=>{const u=Math.min(1,(n-t0)/ms);am.volume=tu+(den-tu)*u;if(u<1)rf=requestAnimationFrame(b);else if(!den)am.pause()};rf=requestAnimationFrame(b)}
-const nhanNut=()=>{$('nhac').textContent=muon?'tắt nhạc':'bật nhạc';$('nhac').setAttribute('aria-pressed',muon)};
+const nhanNut=()=>{$('nhac').textContent=muon?'tắt nhạc':'bật nhạc';$('nhac').setAttribute('aria-label',(muon?'tắt nhạc':'bật nhạc')+(muon&&spDang?', đang phát Sakura Tears':muon&&!am.paused?', đang phát Đêm thánh vô cùng':''));$('nhac').setAttribute('aria-pressed',muon)};
 const phatNhac=(am0=.15)=>{am.volume=am0;return am.play().then(()=>{toDan(.85,1800);return true},()=>false)};
 
 /* "Sakura Tears" của Snigellin, phát bằng trình phát chính thức của Spotify.
    Chưa đăng nhập Spotify thì chỉ nghe được đoạn ngắn; hết đoạn thì bản piano nối vào. */
 const BAI='spotify:track:4FUPkl2EJ1mD5raItqSShB';
-let sp=null,spDang=false,spMo=false,cho=0;
+let sp=null,spMo=false,cho=0;am.addEventListener('playing',()=>nhanNut());
 window.onSpotifyIframeApiReady=api=>{$('bai').hidden=false;api.createController($('spot'),{uri:BAI,width:'100%',height:80},c=>{
   c.addListener('ready',()=>{sp=c;$('bai').classList.add('co');if(spMo&&muon&&!spDang)c.play()});
   c.addListener('playback_update',e=>{const d=e.data,dang=!d.isPaused&&d.position>0;
     if(dang&&!spDang){spDang=true;clearTimeout(cho);muon=true;nhanNut();toDan(0,700)}
-    else if(d.isPaused&&spDang){spDang=false;const het=d.position<300||d.duration-d.position<900;if(het&&muon&&buoc>=0&&!document.hidden)phatNhac(.02)}});
+    else if(d.isPaused&&spDang){spDang=false;nhanNut();/* hết đoạn thì nối piano; còn nếu người xem tự bấm dừng trong khung Spotify thì để yên */
+      const het=d.position<300||d.duration-d.position<900||(d.position>28000&&d.position<31500)||document.activeElement?.tagName!=='IFRAME';if(het&&muon&&buoc>=0&&!document.hidden)phatNhac(.02)}});
 })};
 {const k=document.createElement('script');k.src='https://open.spotify.com/embed/iframe-api/v1';k.async=true;document.body.append(k)}
 /* chạm "mở ra coi": gọi Spotify trước, piano chạy thật nhỏ để giữ quyền phát; 3 giây không thấy Spotify thì piano lên tiếng */
