@@ -15,6 +15,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2304050a'/%3E%3Cpath d='M16 5L25 26H7Z' fill='%23ffd98a'/%3E%3C/svg%3E">
+<script>window.onSpotifyIframeApiReady=a=>{window.__sp=a}</script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mynerve&display=swap">
 <style>
 :root{color-scheme:dark;--vang:#ffd98a;--kem:#fff3d6;--dem:#04050a;--muc:#24425f}
@@ -33,6 +35,9 @@ button.chu{border:0;min-height:44px;padding:4px 10px;font-size:19px;color:#e9cf9
 #duoi{position:fixed;z-index:2;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:2px;transition:opacity .7s;pointer-events:none}
 #duoi button{pointer-events:auto}
 #duoi #tiep{background:#04050ab0}
+#bai{position:fixed;z-index:4;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));width:300px;max-width:calc(100% - 24px);height:80px;opacity:0;transition:opacity .6s}#bai.co{opacity:1}
+#bai iframe{display:block;border:0;border-radius:12px}
+#nghe{position:fixed;z-index:4;left:12px;bottom:100px;pointer-events:none;font-size:19px;line-height:1.3;color:#2b220c;background:var(--vang);padding:4px 14px 7px;border-radius:13px 8px 15px 7px}
 .an{opacity:0!important}.an button{pointer-events:none!important}
 #la{position:fixed;inset:0;z-index:3;overflow:auto;padding:30px 16px 50px;background:#04050a8c;animation:hien .9s ease-out both}
 @keyframes hien{from{opacity:0}}
@@ -41,12 +46,11 @@ button.chu{border:0;min-height:44px;padding:4px 10px;font-size:19px;color:#e9cf9
 .thu p{margin-bottom:15px;text-wrap:pretty}
 .thu .ky{font-size:36px;text-align:right;padding-right:18px;margin:6px 0 14px;line-height:1.2}
 .thu svg{position:absolute;right:20px;top:18px;width:54px}
-.nhac{max-width:400px;margin:34px auto 0;text-align:center;text-shadow:0 0 10px #000}.nhac p{margin-bottom:8px}
-.nhac iframe{display:block;border:0;border-radius:12px}
 .ru{text-align:center;margin:42px auto 0;max-width:560px;text-shadow:0 0 10px #000}
 .ru>p:first-child{font-size:clamp(30px,7.600vw,42px);line-height:1.2;margin-bottom:18px}
 .ru div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 #dap{min-height:66px;margin-top:18px}
+@media(max-width:859px){#nghe{bottom:172px}#duoi{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 92px)}#la{padding-bottom:120px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -54,6 +58,9 @@ button.chu{border:0;min-height:44px;padding:4px 10px;font-size:19px;color:#e9cf9
 <canvas id="hat" role="img" aria-label="Cây thông Noel bằng hạt ánh vàng, chạm vào thì hạt xếp thành hình một người đứng bên cây đèn"></canvas>
 <h1 id="tren">Có cái này cho bạn</h1>
 <div id="duoi"><button id="tiep">mở ra coi</button></div>
+<p id="nghe" hidden>bấm nút phát ở góc dưới để nghe nhạc nha</p>
+<div id="bai" hidden><div id="spot"></div></div>
+
 <div id="la" hidden>
   <article class="thu">
     <svg viewBox="0 0 54 60" fill="none" stroke="#24425f" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 12Q22 21 16 26Q20 27 23 25Q17 35 10 40Q15 42 19 39Q13 47 6 51Q17 54 26 52Q38 54 49 50Q40 46 35 39Q40 41 44 38Q36 33 31 25Q35 27 38 25Q31 20 27 12M27 2L27.500 9M22.500 4.500L31.500 7.500M31 3L23 8.500"/></svg>
@@ -65,8 +72,6 @@ button.chu{border:0;min-height:44px;padding:4px 10px;font-size:19px;color:#e9cf9
     <p class="ky">Bảo</p>
     <p style="margin:0">Tái bút: link này mình chỉ gửi cho một người thôi.</p>
   </article>
-  <div class="nhac"><p>Đọc thư mà nghe bài này là hợp nè</p>
-    <iframe id="spot" title="Sakura Tears của Snigellin trên Spotify" src="https://open.spotify.com/embed/track/4FUPkl2EJ1mD5raItqSShB" width="100%" height="80" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
   <div class="ru">
     <p>Noel này đi dạo một vòng nữa không?</p>
     <div><button id="co" class="dam">Đi chứ</button><button id="coi">Để coi lịch đã</button></div>
@@ -129,16 +134,16 @@ for(const [i,p,sp,cc] of [[N-2,[(194-120)*HE,(217-42)*HE,.2],1.9,[.95,.66,.3]],[
 }
 
 const cv=$('hat');let gl=null,U={},W=1,H=1,dp=1,c2=null;
-const KC=7,NUA=2.85; /* khoảng cách máy quay, nửa chiều cao nhìn thấy */
+const KC=7;let NUA=2.85,DC=[.42,.03]; /* khoảng cách máy quay, nửa chiều cao nhìn thấy */
 const S={A:0,B:0,mo:1,xoay:0,nghieng:0,vx:0};
-const VS=`precision highp float;attribute vec3 aT,aG,aP,cT,cP;attribute vec4 m;attribute float k;uniform float A,B,t,xoay,ng,px,mo;uniform vec2 F;varying vec3 v;varying float vb,vh;
+const VS=`precision highp float;attribute vec3 aT,aG,aP,cT,cP;attribute vec4 m;attribute float k;uniform float A,B,t,xoay,ng,px,mo;uniform vec2 F,dc;varying vec3 v;varying float vb,vh;
 vec3 ry(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(p.x*c+p.z*s,p.y,p.z*c-p.x*s);}
 float e(float u,float d){float x=clamp(u*1.75-d*.75,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
 void main(){vec3 T=aT,P=aP;if(k==1.||k==5.){float r=t*(.1+.03*m.y);T.y=mod(T.y-r+2.8,5.6)-2.8;T.x+=sin(t*.4+m.y)*.1;if(k==1.)P.y=mod(P.y-r+2.8,5.6)-2.8;}
 T=ry(T,xoay);P=ry(P,ng);vec3 G=ry(aG,xoay*.7);float a=e(A,m.x),b=e(B,fract(m.x*7.31));
 vec3 q=mix(G,T,a);float s1=sin(3.1416*a)*(1.-b);q+=s1*vec3(sin(m.y*3.),.35*cos(m.y*5.),cos(m.y*2.))*.35;
 q=mix(q,P,b);float s=k==4.?0.:sin(3.1416*b);q+=s*vec3(sin(m.y*3.+t*.8)*.85,cos(m.y*5.+t*.6)*.6,cos(m.y*2.+t*.7)*.9);
-q.y-=mix(.42,.03,B);float w=7.-q.z,tw=.68+.32*sin(t*(1.2+m.y*.5)+m.y*9.);if(k==2.)tw=.72+.5*pow(.5+.5*sin(t*1.7+m.y*4.),4.);
+q.y-=mix(dc.x,dc.y,B);float w=7.-q.z,tw=.68+.32*sin(t*(1.2+m.y*.5)+m.y*9.);if(k==2.)tw=.72+.5*pow(.5+.5*sin(t*1.7+m.y*4.),4.);
 float lp=k==3.||k==4.?.9+.1*sin(t*2.1)+.05*sin(t*7.3):.94+.06*sin(t*1.5+m.y*7.);
 v=mix(cT*tw*mix(.75,1.,a),cP*lp,b)*mo;vb=k==4.||k==1.?0.:b;vh=k==4.?2.:k==2.?1.-b:0.;
 gl_Position=vec4(q.x*F.x,q.y*F.y,0.,w);gl_PointSize=max(1.,mix(m.z,m.w,b)*px/w);}`;
@@ -149,13 +154,13 @@ function dung(){
   const p=gl.createProgram();for(const [k,s] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const h=gl.createShader(k);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)&&!gl.isContextLost())throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
   gl.linkProgram(p);gl.useProgram(p);
   for(const [n,a,c] of [['aT',aT,3],['aG',aG,3],['aP',aP,3],['cT',cT,3],['cP',cP,3],['m',m,4],['k',kd,1]]){const l=gl.getAttribLocation(p,n);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,c,gl.FLOAT,false,0,0)}
-  for(const n of ['A','B','t','xoay','ng','px','mo','F'])U[n]=gl.getUniformLocation(p,n);
+  for(const n of ['A','B','t','xoay','ng','px','mo','F','dc'])U[n]=gl.getUniformLocation(p,n);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(.014,.018,.035,1);return true;
 }
 let coGL=false;try{coGL=dung()}catch(e){console.warn(e)}
 if(!coGL)c2=cv.getContext('2d');
 cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>{try{dung();co()}catch{}});
-function co(){dp=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dp;cv.height=H*dp;if(coGL)gl.viewport(0,0,cv.width,cv.height)}
+function co(){dp=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;if(W<860){NUA=3.2;DC=[.18,-.25]}else{NUA=2.85;DC=[.42,.03]}cv.width=W*dp;cv.height=H*dp;if(coGL)gl.viewport(0,0,cv.width,cv.height)}
 co();addEventListener('resize',co);
 
 const em=(u,d)=>{const x=Math.max(0,Math.min(1,u*1.75-d*.75));return x*x*x*(x*(x*6-15)+10)};
@@ -163,7 +168,7 @@ function ve2d(t){ /* máy không có WebGL: vẽ bớt hạt bằng canvas thư�
   const f=H*dp/2/NUA*KC*Math.min(1,W/H/.47),b0=S.B,ca=Math.cos(S.xoay),sa=Math.sin(S.xoay);c2.globalCompositeOperation='source-over';c2.fillStyle='#04050a';c2.fillRect(0,0,cv.width,cv.height);c2.globalCompositeOperation=b0>.6?'source-over':'lighter';
   for(let i=0;i<N-2;i+=b0>.05?1:2){const j=i*3,a=em(S.A,m[i*4]),b=em(b0,m[i*4]*7.31%1),X=aG[j]+(aT[j]-aG[j])*a,Y=aG[j+1]+(aT[j+1]-aG[j+1])*a,Z=aG[j+2]+(aT[j+2]-aG[j+2])*a;let x=X*ca+Z*sa,y=Y,z=Z*ca-X*sa;x+=(aP[j]-x)*b;y+=(aP[j+1]-y)*b;z+=(aP[j+2]-z)*b;
     const w=KC-z,s=Math.max(1.2,(m[i*4+2]+(m[i*4+3]-m[i*4+2])*b)*f/w*(kd[i]===2?.5:1)),q=k=>Math.min(255,(cT[j+k]+(cP[j+k]-cT[j+k])*b)*255*S.mo)|0;
-    c2.fillStyle=`rgb(${q(0)},${q(1)},${q(2)})`;c2.fillRect(cv.width/2+x*f/w-s/2,cv.height/2-(y-.42+.39*b0)*f/w-s/2,s,s)}
+    c2.fillStyle=`rgb(${q(0)},${q(1)},${q(2)})`;c2.fillRect(cv.width/2+x*f/w-s/2,cv.height/2-(y-DC[0]+(DC[0]-DC[1])*b0)*f/w-s/2,s,s)}
 }
 
 /* ================= chuyển cảnh ================= */
@@ -174,20 +179,20 @@ function khung(now){
   for(const c of [...chay]){const u=Math.max(0,Math.min(1,(now-c.t0)/c.ms));S[c.k]=c.tu+(c.den-c.tu)*u;if(u===1){chay=chay.filter(x=>x!==c);c.xong?.()}}
   if(!keo){S.vx+=(.28-S.vx)*dt*1.2;if(!calm)S.xoay+=S.vx*dt;S.nghieng+=(Math.sin(now/2600)*.09-S.nghieng)*dt*1.5}
   const t=now/1000%3600;
-  if(coGL){const s=Math.min(1,W/H/.47),f=KC/NUA*s;gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(U.A,S.A);gl.uniform1f(U.B,S.B);gl.uniform1f(U.t,t);gl.uniform1f(U.xoay,S.xoay);gl.uniform1f(U.ng,S.nghieng);gl.uniform1f(U.mo,S.mo);gl.uniform1f(U.px,cv.height/2*f);gl.uniform2f(U.F,f*H/W,f);gl.drawArrays(gl.POINTS,0,N)}
+  if(coGL){const s=Math.min(1,W/H/.47),f=KC/NUA*s;gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(U.A,S.A);gl.uniform1f(U.B,S.B);gl.uniform1f(U.t,t);gl.uniform1f(U.xoay,S.xoay);gl.uniform1f(U.ng,S.nghieng);gl.uniform1f(U.mo,S.mo);gl.uniform1f(U.px,cv.height/2*f);gl.uniform2f(U.F,f*H/W,f);gl.uniform2f(U.dc,DC[0],DC[1]);gl.drawArrays(gl.POINTS,0,N)}
   else ve2d(t);
   if(!document.hidden)requestAnimationFrame(khung);
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){truoc=performance.now();requestAnimationFrame(khung)}
-});
+  luc=performance.now();if(document.hidden){if(dang){tam=true;dang=false;try{sp.pause()}catch{}}}else if(tam){tam=false;try{sp.resume()}catch{}}});
 
 let hen=0;const chu=(tren,nut,sau=0)=>{$('tren').classList.add('an');$('duoi').classList.add('an');clearTimeout(hen);hen=setTimeout(()=>{$('tren').textContent=tren;$('tiep').textContent=nut;$('tren').classList.remove('an');$('duoi').classList.remove('an')},calm?0:sau)};
 function cay(){buoc=0;$('la').hidden=true;doi('mo',1,900);doi('B',0,2600);chu(`${TEN||'Bạn'} ơi, Noel này mình làm cho bạn một cái cây.`,'chạm vào cây thử',S.A<1?3600:1500);if(S.A<1)doi('A',1,4600)}
 function hinh(){buoc=1;doi('B',1,3800);S.nghieng=0;chu('Nhìn quen không?','còn cái này nữa',4100)}
 function thu(){buoc=2;$('tren').classList.add('an');$('duoi').classList.add('an');clearTimeout(hen);doi('mo',.5,1200);$('la').hidden=false;$('la').scrollTop=0;$('chao').tabIndex=-1;$('chao').focus({preventScroll:true})}
-function mo(){if(buoc<0)cay()}
+function mo(){if(buoc>=0)return;nhac();clearTimeout(cho);cho=setTimeout(()=>{if(!dang&&!nghi)$('nghe').hidden=!sp;setTimeout(()=>$('nghe').hidden=true,9000)},5000);cay()}
 $('tiep').onclick=()=>buoc<0?mo():buoc===0?hinh():buoc===1&&thu();
-$('lai').onclick=()=>{$('spot').src=$('spot').src;/* dừng nhạc khi rời lá thư */$('dap').textContent='';cay()};
+$('lai').onclick=()=>{$('dap').textContent='';cay()};
 
 /* kéo để xoay, chạm để biến hình */
 let x0=0,x1=0,di=0;
@@ -199,6 +204,26 @@ cv.addEventListener('pointerup',tha);cv.addEventListener('pointercancel',tha);
 /* lời rủ: chỉ hiện trên máy người xem, không gửi đi đâu */
 const dap={co:'Vậy nhắn mình giờ nha. Trang này không báo về cho mình được đâu.',coi:'Không sao, rảnh lúc nào nhắn mình lúc đó. Mình rủ hoài mà.'};
 for(const k in dap)$(k).onclick=()=>{$('dap').textContent=dap[k];for(const j in dap){$(j).setAttribute('aria-pressed',j===k);$(j).classList.toggle('dam',j===k)}};
+
+/* ================= nhạc =================
+   "Sakura Tears" của Snigellin, phát bằng khung chính thức của Spotify ở góc trái dưới (khung phải luôn hiện).
+   Mở trang là thử phát ngay; trình duyệt chặn thì phát ở cú chạm đầu tiên. Hết đoạn thì phát lại. */
+const BAI='spotify:track:4FUPkl2EJ1mD5raItqSShB';
+let sp=null,dang=false,nghi=false,tam=false,vt=-1,luc=0,cho=0,lan=0;
+const nhac=()=>{if(sp&&!dang&&!nghi)try{sp.play()}catch{}};
+function lap(){dang=false;luc=performance.now();if(document.hidden)return;try{sp.restart()}catch{}setTimeout(()=>{if(!dang)nhac()},700)}
+function gan(api){$('bai').hidden=false;api.createController($('spot'),{uri:BAI,width:'100%',height:80},c=>{
+  c.addListener('ready',()=>{sp=c;$('bai').classList.add('co');nhac()});
+  c.addListener('playback_update',e=>{const d=e.data,chay=!d.isPaused&&d.position>0&&d.position!==vt;
+    if(d.position!==vt){vt=d.position;luc=performance.now()}
+    if(chay&&!dang){dang=true;nghi=false;lan=0;clearTimeout(cho);$('nghe').hidden=true;if(buoc<0)mo()}
+    else if(d.isPaused&&dang&&!tam){dang=false;const het=d.position<300||d.duration-d.position<900||document.activeElement?.tagName!=='IFRAME';if(het)lap();else nghi=true}});
+})}
+if(window.__sp)gan(window.__sp);else window.onSpotifyIframeApiReady=gan;
+/* bản nghe thử dừng mà Spotify không báo: vị trí đứng yên 1,6 giây thì phát lại; chưa lên thì thử thêm vài lần */
+setInterval(()=>{if(document.hidden||!sp)return;const im=performance.now()-luc;
+  if(dang&&im>1600)lap();else if(!dang&&!nghi&&buoc>=0&&im>3500&&lan<5){lan++;luc=performance.now();nhac()}},300);
+addEventListener('pointerdown',nhac);addEventListener('keydown',nhac);
 
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({buoc}));
 function dau(d){requestAnimationFrame(n=>{truoc=n;khung(n)});if(d?.buoc>0){S.A=1;cay();if(d.buoc===2)thu();else hinh();}}
