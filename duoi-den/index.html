@@ -181,7 +181,7 @@ function khung(now){
   else ve2d(t);
   if(!document.hidden)requestAnimationFrame(khung);
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){truoc=performance.now();requestAnimationFrame(khung)}if(buoc>=0&&muon&&!spDang)document.hidden?am.pause():am.play().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{luc=performance.now();if(!document.hidden){truoc=performance.now();requestAnimationFrame(khung)}if(buoc>=0&&muon&&!spDang)document.hidden?am.pause():am.play().catch(()=>{})});
 
 let hen=0;const chu=(tren,nut,sau=0)=>{$('tren').classList.add('an');$('duoi').classList.add('an');clearTimeout(hen);hen=setTimeout(()=>{$('tren').textContent=tren;$('tiep').textContent=nut;$('tren').classList.remove('an');$('duoi').classList.remove('an')},calm?0:sau)};
 function cay(){buoc=0;$('la').hidden=true;doi('mo',1,900);doi('B',0,2600);chu(`${TEN||'Bạn'} ơi, Noel này mình làm cho bạn một cái cây.`,'chạm vào cây thử',S.A<1?3600:1500);if(S.A<1)doi('A',1,4600)}
@@ -213,15 +213,17 @@ const phatNhac=(am0=.15)=>{am.volume=am0;return am.play().then(()=>{toDan(.85,18
 /* "Sakura Tears" của Snigellin, phát bằng trình phát chính thức của Spotify.
    Chưa đăng nhập Spotify thì chỉ nghe được đoạn ngắn; hết đoạn thì bản piano nối vào. */
 const BAI='spotify:track:4FUPkl2EJ1mD5raItqSShB';
-let sp=null,spMo=false,cho=0;am.addEventListener('playing',()=>nhanNut());
+let sp=null,spMo=false,cho=0,vt=-1,luc=0;am.addEventListener('playing',()=>nhanNut());
 window.onSpotifyIframeApiReady=api=>{$('bai').hidden=false;api.createController($('spot'),{uri:BAI,width:'100%',height:80},c=>{
   c.addListener('ready',()=>{sp=c;$('bai').classList.add('co');if(spMo&&muon&&!spDang)c.play()});
-  c.addListener('playback_update',e=>{const d=e.data,dang=!d.isPaused&&d.position>0;
+  c.addListener('playback_update',e=>{const d=e.data,dang=!d.isPaused&&d.position>0;if(d.position!==vt){vt=d.position;luc=performance.now()}
     if(dang&&!spDang){spDang=true;clearTimeout(cho);muon=true;nhanNut();toDan(0,700)}
     else if(d.isPaused&&spDang){spDang=false;nhanNut();/* hết đoạn thì nối piano; còn nếu người xem tự bấm dừng trong khung Spotify thì để yên */
       const het=d.position<300||d.duration-d.position<900||(d.position>28000&&d.position<31500)||document.activeElement?.tagName!=='IFRAME';if(het&&muon&&buoc>=0&&!document.hidden)phatNhac(.02)}});
 })};
 {const k=document.createElement('script');k.src='https://open.spotify.com/embed/iframe-api/v1';k.async=true;document.body.append(k)}
+/* bản nghe thử dừng mà Spotify không báo: vị trí đứng yên quá 2,4 giây thì coi như hết */
+setInterval(()=>{if(spDang&&!document.hidden&&performance.now()-luc>2400){spDang=false;nhanNut();if(muon&&buoc>=0)phatNhac(.02)}},400);
 /* chạm "mở ra coi": gọi Spotify trước, piano chạy thật nhỏ để giữ quyền phát; 3 giây không thấy Spotify thì piano lên tiếng */
 function moNhac(){if(!muon)return;spMo=true;if(am.paused){am.volume=.02;am.play().catch(()=>{})}
   if(sp){try{sp.play()}catch{}}clearTimeout(cho);cho=setTimeout(()=>{if(!spDang&&muon)am.paused?phatNhac():toDan(.85,1500)},sp?3000:1200)}
